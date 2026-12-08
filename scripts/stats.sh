@@ -14,7 +14,7 @@ REQUESTS=$(printf '%s\n' "$LOGS" | grep -E '"(GET|POST|HEAD|PUT|DELETE|OPTIONS) 
 
 # Vérifie qu'il existe des visites
 if [ -z "$REQUESTS" ]; then
-    echo "Erreur : aucune visite enregistrée."
+    echo "Information : le conteneur fonctionne, mais aucune requête HTTP n'a encore été détectée."
     exit 1
 fi
 
