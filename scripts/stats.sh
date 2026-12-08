@@ -29,3 +29,14 @@ TOP_IP=$(printf '%s\n' "$REQUESTS" | cut -d' ' -f1 | sort | uniq -c | sort -rn |
 
 # Recherche la page la plus demandée
 TOP_PAGE=$(printf '%s\n' "$REQUESTS" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
+# Affiche le nombre total de requêtes
+echo "Requêtes : $TOTAL"
+
+# Affiche le nombre d'erreurs 404
+echo "Erreurs 404 : $ERRORS"
+
+# Affiche l'adresse IP la plus active
+echo "IP la plus active : $TOP_IP"
+
+# Affiche la page la plus demandée
+echo "Page la plus demandée : $TOP_PAGE"
