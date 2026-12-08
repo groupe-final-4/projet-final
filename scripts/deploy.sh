@@ -28,6 +28,25 @@ docker rm site 2>/dev/null || true
 echo "Lancement du nouveau conteneur site sur le port 8081..."
 # Lance le nouveau conteneur sur le port 8081
 docker run -d --name site -p 8081:80 projet-final
+# Affiche le début de la vérification
+echo "Verification du deploiement..."
+
+# Attend deux secondes
+sleep 2
+
+# Vérifie la réponse HTTP du site
+HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8081 || true)
+
+# Vérifie si le site répond avec le code 200
+if [ "$HTTP_CODE" = "200" ]; then
+    # Affiche le message de réussite
+    echo "Deploiement reussi"
+    exit 0
+else
+    # Affiche le message d'erreur
+    echo "Erreur : le site ne repond pas correctement" >&2
+    exit 1
+fi
 #Affiche le message de verification
 echo "Verification du deploiement..."
 #Attend deux secondes
