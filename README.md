@@ -88,7 +88,21 @@ Pour afficher les statistiques :
 ./scripts/stats.sh
 ```
 
-Il affiche notamment :
-
+Il affiche notamment 
 - Le nombre total de requêtes.
-- Le nombre d'er
+- Le nombre d'erreurs 404.
+- L'adresse IP la plus active.
+- La page la plus demandée.
+## 7. Captures d'écran
+
+### Déploiement du site
+
+![Déploiement réussi](deploiement.png)
+
+### Statistiques du site
+
+![Statistiques](statistiques.png)
+
+### Test du domaine local
+
+![Test du site](test-site.png)
